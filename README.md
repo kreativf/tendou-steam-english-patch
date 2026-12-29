@@ -21,6 +21,9 @@ Windows may warn about an unknown publisher, because the program is not signed. 
 
 If you use another patch or mod, let Steam verify the game files first. The patch needs the original files and stops, without changing anything, if it finds others.
 
+## Update from an older version
+Let Steam verify the game files first (see *Back to Japanese*), then install the new version. The patch needs the original files.
+
 ## Manual from the Steam store page
 The Japanese manual that Steam links (`steam_nob13wpk-jp.pdf`) can be translated too: click **Translate the Steam manual (PDF)...** and choose your downloaded file. The English PDF is saved next to it. The manual in the game folder is translated when you install.
 

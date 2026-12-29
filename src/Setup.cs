@@ -4,7 +4,7 @@
 using System; using System.Collections.Generic; using System.Diagnostics; using System.Drawing; using System.IO; using System.IO.Compression;
 using System.Linq; using System.Reflection; using System.Security.Cryptography; using System.Text; using System.Text.RegularExpressions; using System.Threading; using System.Threading.Tasks; using System.Windows.Forms; using Microsoft.Win32;
 [assembly: AssemblyTitle("Nobunaga's Ambition: Tendou - unofficial English patch")]
-[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.1.0.0")]
 
 class Stop : Exception { public Stop(string m) : base(m) { } }
 class Item { public string Path, Old, New, Kind, Src, SrcHash; public int Size; }          // Old = "-": file does not exist in the original game; New = "=": must be unchanged
@@ -59,7 +59,7 @@ class Engine {
     // Every English file is made and checked next to the old one first; only then are the files swapped.
     public void Install(string g) {
         Log("Checking the game..."); Log(Check(g)); var s = Scan(g); var bad = s.Where(k => k.Value == 'X').Select(k => k.Key.Path).ToList();
-        if (bad.Count > 0) throw new Stop(bad.Count + " file(s) are neither original nor from this version of the patch, e.g. " + bad[0] + ".\r\nThe patch needs the original game: in Steam choose Properties > Installed Files > Verify integrity of game files, then install again. Nothing was changed.");
+        if (bad.Count > 0) throw new Stop(bad.Count + " file(s) are neither original nor from version " + Version + " of the patch (an older version of the patch is installed, or another mod), e.g. " + bad[0] + ".\r\nThe patch needs the original game: in Steam choose Properties > Installed Files > Verify integrity of game files, then install again. Nothing was changed.");
         var todo = s.Where(k => k.Value != 'E').Select(k => k.Key).ToList(); if (todo.Count == 0) { Log("This patch is already installed."); return; }
         if (new DriveInfo(Path.GetPathRoot(Path.GetFullPath(g))).AvailableFreeSpace < 400000000) throw new Stop("Not enough free disk space (about 400 MB needed). Nothing was changed.");
         int n = 0; bool swapping = false; Log("Making " + todo.Count + " English files from your game...");

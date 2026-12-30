@@ -4,7 +4,7 @@
 using System; using System.Collections.Generic; using System.Diagnostics; using System.Drawing; using System.IO; using System.IO.Compression;
 using System.Linq; using System.Reflection; using System.Security.Cryptography; using System.Text; using System.Text.RegularExpressions; using System.Threading; using System.Threading.Tasks; using System.Windows.Forms; using Microsoft.Win32;
 [assembly: AssemblyTitle("Nobunaga's Ambition: Tendou - unofficial English patch")]
-[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyVersion("1.2.0.0")]
 
 class Stop : Exception { public Stop(string m) : base(m) { } }
 class Item { public string Path, Old, New, Kind, Src, SrcHash; public int Size; }          // Old = "-": file does not exist in the original game; New = "=": must be unchanged
